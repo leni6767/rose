@@ -1,9 +1,763 @@
-```html
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<html lang="ru"><head><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
+function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
+r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
+var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
+function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
+function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
+function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
+function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
+function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
+function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
+function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
+h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
+marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
+function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
+document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3.5-flash-lite","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025","gemini-3-flash-preview","gemini-3.8-flash"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>bloom.py — для тебя:</title>
   <style>
     :root {
@@ -233,10 +987,10 @@
   </style>
 </head>
 <body>
-  <canvas id="canvas"></canvas>
+  <canvas id="canvas" width="734" height="550"></canvas>
 
   <div id="title-wrap">
-    <span id="typed-title"></span>
+    <span id="typed-title">для тебя:</span>
   </div>
 
   <div id="code-card">
@@ -250,7 +1004,7 @@
       <button class="code-close" id="btn-close-code" aria-label="Скрыть код">×</button>
     </div>
     <div id="code-viewport">
-      <div id="code-lines"></div>
+      <div id="code-lines" style="transform: translateY(-340px);"><div class="c-line"><span class="c-num">1</span><span class="c-txt"><span class="kw">import</span> math</span></div><div class="c-line"><span class="c-num">2</span><span class="c-txt"><span class="kw">from</span> engine <span class="kw">import</span> Screen, dot, rotate, along, mix, ease</span></div><div class="c-line"><span class="c-num">3</span><span class="c-txt">WORD = <span class="str">"для тебя"</span></span></div><div class="c-line"><span class="c-num">4</span><span class="c-txt">LAYERS = [(<span class="num">5</span>, <span class="num">0.24</span>), (<span class="num">6</span>, <span class="num">0.36</span>), (<span class="num">7</span>, <span class="num">0.49</span>), (<span class="num">8</span>, <span class="num">0.63</span>),</span></div><div class="c-line"><span class="c-num">5</span><span class="c-txt">          (<span class="num">9</span>, <span class="num">0.77</span>), (<span class="num">10</span>, <span class="num">0.90</span>), (<span class="num">11</span>, <span class="num">1.00</span>)]</span></div><div class="c-line"><span class="c-num">6</span><span class="c-txt"><span class="kw">def</span> <span class="fn">petal</span>(layer, i, u, v, bloom):</span></div><div class="c-line"><span class="c-num">7</span><span class="c-txt">    k, length = LAYERS[layer]</span></div><div class="c-line"><span class="c-num">8</span><span class="c-txt">    phi = <span class="num">2</span> * math.pi * i / k + layer * <span class="num">0.67</span></span></div><div class="c-line"><span class="c-num">9</span><span class="c-txt">    tilt = <span class="fn">mix</span>(<span class="num">0.06</span>, <span class="num">0.36</span> + layer * <span class="num">0.21</span>, <span class="fn">ease</span>(bloom))</span></div><div class="c-line"><span class="c-num">10</span><span class="c-txt">    a = tilt + <span class="fn">curl</span>(layer, bloom) * u * u</span></div><div class="c-line"><span class="c-num">11</span><span class="c-txt">    width = length * math.<span class="fn">sin</span>(math.pi * u) ** <span class="num">0.75</span></span></div><div class="c-line"><span class="c-num">12</span><span class="c-txt">    <span class="kw">return</span> <span class="fn">rotate</span>(phi, <span class="fn">along</span>(u * length, a), v * width)</span></div><div class="c-line"><span class="c-num">13</span><span class="c-txt"></span></div><div class="c-line"><span class="c-num">14</span><span class="c-txt"><span class="kw">def</span> <span class="fn">shade</span>(normal, light=(<span class="num">-0.45</span>, <span class="num">-0.70</span>, <span class="num">0.55</span>)):</span></div><div class="c-line"><span class="c-num">15</span><span class="c-txt">    diffuse = <span class="fn">max</span>(<span class="num">0.0</span>, <span class="fn">dot</span>(normal, light))</span></div><div class="c-line"><span class="c-num">16</span><span class="c-txt">    rim = (<span class="num">1</span> - <span class="fn">abs</span>(normal.y)) ** <span class="num">2</span> * <span class="num">0.35</span></span></div><div class="c-line"><span class="c-num">17</span><span class="c-txt">    <span class="kw">return</span> <span class="num">0.10</span> + <span class="num">0.78</span> * diffuse + rim</span></div><div class="c-line"><span class="c-num">18</span><span class="c-txt"></span></div><div class="c-line"><span class="c-num">19</span><span class="c-txt"><span class="kw">def</span> <span class="fn">render</span>(screen, t):</span></div><div class="c-line"><span class="c-num">20</span><span class="c-txt">    bloom = <span class="fn">ease</span>((t - <span class="num">0.7</span>) / <span class="num">4.3</span>)</span></div><div class="c-line active"><span class="c-num">21</span><span class="c-txt">    zbuf = [[math.inf] * screen.cols <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(screen.rows)]</span></div><div class="c-line"><span class="c-num">22</span><span class="c-txt">    <span class="kw">for</span> layer, (k, _) <span class="kw">in</span> <span class="fn">enumerate</span>(LAYERS):</span></div><div class="c-line"><span class="c-num">23</span><span class="c-txt">        <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(k):</span></div><div class="c-line"><span class="c-num">24</span><span class="c-txt">            <span class="kw">for</span> u, v <span class="kw">in</span> <span class="fn">grid</span>(<span class="num">16</span>, <span class="num">13</span>):</span></div><div class="c-line"><span class="c-num">25</span><span class="c-txt">                p, n = <span class="fn">petal</span>(layer, i, u, v, bloom)</span></div><div class="c-line"><span class="c-num">26</span><span class="c-txt">                x, y, depth = <span class="fn">project</span>(p, yaw=t * <span class="num">0.45</span>)</span></div><div class="c-line"><span class="c-num">27</span><span class="c-txt">                <span class="kw">if</span> depth &lt; zbuf[y][x]:</span></div><div class="c-line"><span class="c-num">28</span><span class="c-txt">                    zbuf[y][x] = depth</span></div><div class="c-line"><span class="c-num">29</span><span class="c-txt">                    ch = WORD[(x + y * <span class="num">3</span>) % <span class="fn">len</span>(WORD)]</span></div><div class="c-line"><span class="c-num">30</span><span class="c-txt">                    screen.<span class="fn">put</span>(x, y, ch, <span class="fn">pink</span>(<span class="fn">shade</span>(n)), u)</span></div><div class="c-line"><span class="c-num">31</span><span class="c-txt">    screen.<span class="fn">glow</span>(radius=<span class="num">5</span>, strength=<span class="num">0.55</span>)</span></div><div class="c-line"><span class="c-num">32</span><span class="c-txt"></span></div><div class="c-line"><span class="c-num">33</span><span class="c-txt"><span class="kw">def</span> <span class="fn">dissolve</span>(screen, t):</span></div><div class="c-line"><span class="c-num">34</span><span class="c-txt">    <span class="kw">for</span> p <span class="kw">in</span> screen.<span class="fn">particles</span>():</span></div><div class="c-line"><span class="c-num">35</span><span class="c-txt">        p.vx += <span class="num">60</span> * dt</span></div><div class="c-line"><span class="c-num">36</span><span class="c-txt">        p.x += p.vx * dt</span></div><div class="c-line"><span class="c-num">37</span><span class="c-txt">        p.y += math.<span class="fn">sin</span>(t * <span class="num">3</span> + p.phase) * <span class="num">18</span> * dt</span></div><div class="c-line"><span class="c-num">38</span><span class="c-txt">        p.<span class="fn">fade</span>(<span class="num">1.7</span>)</span></div><div class="c-line"><span class="c-num">39</span><span class="c-txt"></span></div><div class="c-line"><span class="c-num">40</span><span class="c-txt"><span class="kw">def</span> <span class="fn">main</span>():</span></div><div class="c-line"><span class="c-num">41</span><span class="c-txt">    screen = <span class="fn">Screen</span>(title=<span class="str">"для тебя:"</span>)</span></div><div class="c-line"><span class="c-num">42</span><span class="c-txt">    <span class="kw">while</span> screen.open:</span></div><div class="c-line"><span class="c-num">43</span><span class="c-txt">        t = screen.time % <span class="num">15</span></span></div><div class="c-line"><span class="c-num">44</span><span class="c-txt">        <span class="fn">render</span>(screen, t) <span class="kw">if</span> t &lt; <span class="num">10.6</span> <span class="kw">else</span> <span class="fn">dissolve</span>(screen, t)</span></div><div class="c-line"><span class="c-num">45</span><span class="c-txt">        screen.<span class="fn">flip</span>(fps=<span class="num">60</span>)</span></div><div class="c-line"><span class="c-num">46</span><span class="c-txt"></span></div><div class="c-line"><span class="c-num">47</span><span class="c-txt"><span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:</span></div><div class="c-line"><span class="c-num">48</span><span class="c-txt">    <span class="fn">main</span>()</span></div></div>
     </div>
   </div>
 
@@ -524,4 +1278,555 @@
       const NLy = -0.70 / Llen;
       const NLz = 0.55 / Llen;
 
-      function rasterizeTriangle(x0, y0, z0, s0, x1, y1, z1, s1, x2, y2, z2, s2) 
+      function rasterizeTriangle(x0, y0, z0, s0, x1, y1, z1, s1, x2, y2, z2, s2) {
+        const minX = Math.max(0, Math.floor(Math.min(x0, x1, x2)));
+        const maxX = Math.min(GRID - 1, Math.ceil(Math.max(x0, x1, x2)));
+        const minY = Math.max(0, Math.floor(Math.min(y0, y1, y2)));
+        const maxY = Math.min(GRID - 1, Math.ceil(Math.max(y0, y1, y2)));
+
+        const area = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0);
+        if (Math.abs(area) < 1e-5) return;
+        const invArea = 1 / area;
+
+        for (let py = minY; py <= maxY; py++) {
+          const cy = py + 0.5;
+          const row = py * GRID;
+          for (let px = minX; px <= maxX; px++) {
+            const cx = px + 0.5;
+            const w0 = ((x1 - cx) * (y2 - cy) - (x2 - cx) * (y1 - cy)) * invArea;
+            const w1 = ((x2 - cx) * (y0 - cy) - (x0 - cx) * (y2 - cy)) * invArea;
+            const w2 = 1 - w0 - w1;
+
+            if (w0 >= -0.02 && w1 >= -0.02 && w2 >= -0.02) {
+              const depth = w0 * z0 + w1 * z1 + w2 * z2;
+              const idx = row + px;
+              if (depth < zbuf[idx]) {
+                zbuf[idx] = depth;
+                const shade = clamp(w0 * s0 + w1 * s1 + w2 * s2, 0, 1.15);
+                const lutIdx = clamp(Math.round((shade / 1.15) * 255), 0, 255);
+                bufLum[idx] = lutIdx;
+                bufR[idx] = lutR[lutIdx];
+                bufG[idx] = lutG[lutIdx];
+                bufB[idx] = lutB[lutIdx];
+                bufOcc[idx] = 1;
+              }
+            }
+          }
+        }
+      }
+
+      function renderRoseToZBuffer(bloom, yaw, pitch) {
+        zbuf.fill(1e9);
+        bufOcc.fill(0);
+
+        const cy = Math.cos(yaw), sy = Math.sin(yaw);
+        const cp = Math.cos(pitch), sp = Math.sin(pitch);
+
+        const halfG = GRID * 0.5;
+        const projScale = GRID * 0.44 * (0.28 + 0.72 * easeOutCubic(bloom));
+        const eps = 0.015;
+        const camD = 3.8;
+
+        for (let layer = 0; layer < LAYERS.length; layer++) {
+          const L = LAYERS[layer];
+          const localBloom = easeOutCubic(clamp((bloom - L.delay) / (1 - L.delay), 0, 1));
+          const layerAO = 0.64 + 0.36 * (layer / 6);
+
+          for (let i = 0; i < L.k; i++) {
+            // 1) Вычисляем вершины и освещение сетки лепестка
+            let vi = 0;
+            for (let iu = 0; iu <= U_STEPS; iu++) {
+              const u = iu / U_STEPS;
+              const ao = (0.18 + 0.82 * Math.pow(u, 0.80)) * layerAO;
+              const tipRim = u > 0.72 ? smoothstep(0.72, 1.0, u) * 0.30 : 0;
+
+              for (let iv = 0; iv <= V_STEPS; iv++) {
+                const v = (iv / V_STEPS) * 2 - 1;
+
+                evalPetalPoint(layer, i, u, v, localBloom, p0);
+                evalPetalPoint(layer, i, Math.min(1, u + eps), v, localBloom, pu);
+                evalPetalPoint(layer, i, u, Math.min(1, v + eps), localBloom, pv);
+
+                // Поворот по yaw (вокруг Z) и pitch (наклон камеры ~22°)
+                const rx = p0[0] * cy - p0[1] * sy;
+                const ry0 = p0[0] * sy + p0[1] * cy;
+                const rz0 = p0[2];
+
+                const ry = ry0 * cp - rz0 * sp;
+                const rz = ry0 * sp + rz0 * cp;
+
+                const depth = camD - rz;
+                const invD = camD / Math.max(1.0, depth);
+                vxArr[vi] = halfG + rx * projScale * invD;
+                vyArr[vi] = halfG + ry * projScale * invD;
+                vzArr[vi] = depth;
+
+                // Точная 3D-нормаль через конечные разности
+                const dux = pu[0] - p0[0], duy = pu[1] - p0[1], duz = pu[2] - p0[2];
+                const dvx = pv[0] - p0[0], dvy = pv[1] - p0[1], dvz = pv[2] - p0[2];
+                const nx0 = duy * dvz - duz * dvy;
+                const ny0 = duz * dvx - dux * dvz;
+                const nz0 = dux * dvy - duy * dvx;
+
+                const nx1 = nx0 * cy - ny0 * sy;
+                const ny1 = nx0 * sy + ny0 * cy;
+                const ny2 = ny1 * cp - nz0 * sp;
+                const nz2 = ny1 * sp + nz0 * cp;
+
+                const nLen = Math.hypot(nx1, ny2, nz2) || 1;
+                let nx = nx1 / nLen;
+                let ny = ny2 / nLen;
+                let nz = nz2 / nLen;
+                if (nz < 0) { nx = -nx; ny = -ny; nz = -nz; }
+
+                const ndl = nx * NLx + ny * NLy + nz * NLz;
+                const diffuse = Math.max(0, ndl * 0.85 + 0.15);
+                const rim = Math.pow(1 - Math.abs(nz), 2.0) * 0.38;
+                vsArr[vi] = (0.10 + 0.78 * diffuse + rim + tipRim * (0.45 + 0.55 * diffuse)) * ao;
+                vi++;
+              }
+            }
+
+            // 2) Растеризуем каждый квад (2 треугольника) в Z-буфер
+            const stride = V_STEPS + 1;
+            for (let iu = 0; iu < U_STEPS; iu++) {
+              const r0 = iu * stride;
+              const r1 = (iu + 1) * stride;
+              for (let iv = 0; iv < V_STEPS; iv++) {
+                const a = r0 + iv;
+                const b = r0 + iv + 1;
+                const c = r1 + iv;
+                const d = r1 + iv + 1;
+
+                rasterizeTriangle(
+                  vxArr[a], vyArr[a], vzArr[a], vsArr[a],
+                  vxArr[b], vyArr[b], vzArr[b], vsArr[b],
+                  vxArr[d], vyArr[d], vzArr[d], vsArr[d]
+                );
+                rasterizeTriangle(
+                  vxArr[a], vyArr[a], vzArr[a], vsArr[a],
+                  vxArr[d], vyArr[d], vzArr[d], vsArr[d],
+                  vxArr[c], vyArr[c], vzArr[c], vsArr[c]
+                );
+              }
+            }
+          }
+        }
+
+        // 3) Золотистая сердцевина внутри Layer 0
+        for (let i = 0; i < STAMENS.length; i++) {
+          const st = STAMENS[i];
+          const rx = st.x * cy - st.y * sy;
+          const ry0 = st.x * sy + st.y * cy;
+          const ry = ry0 * cp - st.z * sp;
+          const rz = ry0 * sp + st.z * cp;
+
+          const depth = camD - rz - 0.04;
+          const invD = camD / Math.max(1.0, depth);
+          const gx = Math.floor(halfG + rx * projScale * invD);
+          const gy = Math.floor(halfG + ry * projScale * invD);
+
+          if (gx < 0 || gx >= GRID || gy < 0 || gy >= GRID) continue;
+          const idx = gy * GRID + gx;
+          if (depth < zbuf[idx]) {
+            zbuf[idx] = depth;
+            bufR[idx] = st.col[0];
+            bufG[idx] = st.col[1];
+            bufB[idx] = st.col[2];
+            bufLum[idx] = 250;
+            bufOcc[idx] = 2;
+          }
+        }
+      }
+
+      /* Отрисовка плотной символьной матрицы на offscreen roseCanvas */
+      function drawZBufferToOffscreen() {
+        const w = roseCanvas.width;
+        const h = roseCanvas.height;
+        roseCtx.clearRect(0, 0, w, h);
+
+        const cell = w / GRID;
+        const fontSize = Math.max(4, cell * 1.12);
+        roseCtx.textAlign = "center";
+        roseCtx.textBaseline = "middle";
+        const regularFont = `500 ${fontSize.toFixed(1)}px ${MONO_FONT}`;
+        const boldFont = `700 ${fontSize.toFixed(1)}px ${MONO_FONT}`;
+        let isBold = false;
+        roseCtx.font = regularFont;
+
+        for (let gy = 0; gy < GRID; gy++) {
+          const py = gy * cell;
+          const cy = py + cell * 0.54;
+          const row = gy * GRID;
+          for (let gx = 0; gx < GRID; gx++) {
+            const idx = row + gx;
+            const occ = bufOcc[idx];
+            if (occ === 0) continue;
+
+            const px = gx * cell;
+            const cx = px + cell * 0.5;
+
+            if (occ === 2) {
+              roseCtx.fillStyle = `rgb(${bufR[idx]},${bufG[idx]},${bufB[idx]})`;
+              roseCtx.beginPath();
+              roseCtx.arc(cx, py + cell * 0.5, Math.max(1.2, cell * 0.48), 0, Math.PI * 2);
+              roseCtx.fill();
+              continue;
+            }
+
+            const lum = bufLum[idx];
+            // Бархатная подложка ячейки для глубины и цельности лепестка
+            roseCtx.fillStyle = lutBgStr[lum];
+            roseCtx.fillRect(px, py, cell + 0.4, cell + 0.4);
+
+            // Чёткий микро-символ поверх
+            const wantBold = lum > 188;
+            if (wantBold !== isBold) {
+              roseCtx.font = wantBold ? boldFont : regularFont;
+              isBold = wantBold;
+            }
+            roseCtx.fillStyle = lutStr[lum];
+            const ch = WORD[(gx + gy * 3) % WORD.length];
+            roseCtx.fillText(ch, cx, cy);
+          }
+        }
+      }
+
+      /* Мобильно-безопасный оптический bloom через downsampled offscreen canvas */
+      function compositeWithBloom(x, y, size, alpha) {
+        const gw = glowCanvas.width;
+        const gh = glowCanvas.height;
+        glowCtx.clearRect(0, 0, gw, gh);
+        glowCtx.imageSmoothingEnabled = true;
+
+        // 3 мягких смещённых прохода в 1/5 масштаба для органичного размытия
+        glowCtx.globalAlpha = 0.65;
+        glowCtx.drawImage(roseCanvas, 0, 0, gw, gh);
+        glowCtx.globalAlpha = 0.35;
+        glowCtx.drawImage(roseCanvas, -1.5, -1.5, gw, gh);
+        glowCtx.drawImage(roseCanvas, 1.5, 1.5, gw, gh);
+
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        ctx.globalAlpha = 0.52 * alpha;
+        ctx.drawImage(glowCanvas, x - 3, y - 3, size + 6, size + 6);
+        ctx.restore();
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(roseCanvas, x, y, size, size);
+        ctx.restore();
+      }
+
+      /* =====================================================================
+         6. Фоновые огни боке (7 мягких лепестковых овалов) и частицы Dissolve
+      ===================================================================== */
+      const bokeh = [];
+      function initBokeh() {
+        bokeh.length = 0;
+        for (let i = 0; i < 7; i++) {
+          bokeh.push({
+            x: Math.random() * vw,
+            y: Math.random() * vh,
+            rx: 16 + Math.random() * 26,
+            ry: 10 + Math.random() * 16,
+            rot: Math.random() * Math.PI,
+            vRot: (Math.random() - 0.5) * 0.25,
+            vx: (Math.random() - 0.5) * 8,
+            vy: -3.5 - Math.random() * 6.5,
+            alpha: 0.08 + Math.random() * 0.08,
+            phase: Math.random() * Math.PI * 2,
+          });
+        }
+      }
+
+      const particles = [];
+      function snapshotDissolveParticles(originX, originY, size) {
+        particles.length = 0;
+        const cell = size / GRID;
+        const cx = originX + size * 0.5;
+        const cy = originY + size * 0.5;
+
+        for (let gy = 0; gy < GRID; gy++) {
+          const row = gy * GRID;
+          for (let gx = 0; gx < GRID; gx++) {
+            const idx = row + gx;
+            const occ = bufOcc[idx];
+            if (occ === 0) continue;
+
+            const px = originX + gx * cell + cell * 0.5;
+            const py = originY + gy * cell + cell * 0.5;
+            const rightFrac = gx / GRID;
+
+            particles.push({
+              x: px,
+              y: py,
+              vx: 10 + Math.random() * 24 + rightFrac * 22,
+              vy: (Math.random() - 0.5) * 18 + (py - cy) * 0.05,
+              delay: (1 - rightFrac) * 0.42 + Math.random() * 0.12, // плавный срыв ветром справа налево
+              age: 0,
+              phase: Math.random() * Math.PI * 2,
+              alpha: 0.85 + (bufLum[idx] / 255) * 0.15,
+              decay: 0.46 + Math.random() * 0.16,
+              size: Math.max(1.1, cell * (occ === 2 ? 0.55 : 0.40)),
+              color: `rgb(${bufR[idx]},${bufG[idx]},${bufB[idx]})`,
+              ch: WORD[(gx + gy * 3) % WORD.length],
+            });
+          }
+        }
+      }
+
+      /* =====================================================================
+         7. Интерактивность: Resize, закрытие кода, drag и double-tap
+      ===================================================================== */
+      const state = {
+        cycleTime: 0.0, // Начинаем с t=0.0: печатается "для тебя:" и сразу распускается бутон
+        inDissolve: false,
+        userYaw: 0,
+        userPitch: 0,
+        velYaw: 0,
+        velPitch: 0,
+        isDragging: false,
+        lastX: 0,
+        lastY: 0,
+        lastDragEnd: 0,
+        lastTapTime: 0,
+        lastFrame: performance.now(),
+      };
+
+      function resize() {
+        vw = Math.max(320, window.innerWidth || 360);
+        vh = Math.max(480, window.innerHeight || 640);
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        canvas.width = Math.round(vw * dpr);
+        canvas.height = Math.round(vh * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const topReserve = Math.max(vh * 0.11, 56);
+        const botReserve = codeVisible ? 220 : 48;
+        const availH = Math.max(220, vh - topReserve - botReserve);
+        roseSize = Math.round(clamp(Math.min(vw * 0.90, availH * 0.94), 240, 480));
+
+        roseCanvas.width = Math.round(roseSize * dpr);
+        roseCanvas.height = Math.round(roseSize * dpr);
+        glowCanvas.width = Math.max(24, Math.round(roseSize / 5));
+        glowCanvas.height = Math.max(24, Math.round(roseSize / 5));
+      }
+
+      document.getElementById("btn-close-code").addEventListener("click", () => {
+        codeVisible = false;
+        elCodeCard.classList.add("hidden");
+        elRestore.classList.add("visible");
+        resize();
+      });
+
+      elRestore.addEventListener("click", () => {
+        codeVisible = true;
+        elCodeCard.classList.remove("hidden");
+        elRestore.classList.remove("visible");
+        resize();
+      });
+
+      canvas.addEventListener("pointerdown", (e) => {
+        const now = performance.now();
+        if (now - state.lastTapTime < 300) {
+          if (state.cycleTime < 10.6) {
+            state.cycleTime = 10.61;
+          } else {
+            state.cycleTime = 0.0;
+            state.inDissolve = false;
+            particles.length = 0;
+          }
+          state.lastTapTime = 0;
+          return;
+        }
+        state.lastTapTime = now;
+        state.isDragging = true;
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!state.isDragging) return;
+        const dx = e.clientX - state.lastX;
+        const dy = e.clientY - state.lastY;
+        state.lastX = e.clientX;
+        state.lastY = e.clientY;
+        state.velYaw = dx * 0.008;
+        state.velPitch = dy * 0.006;
+        state.userYaw += state.velYaw;
+        state.userPitch = clamp(state.userPitch + state.velPitch, -0.45, 0.45);
+      });
+
+      canvas.addEventListener("pointerup", () => {
+        state.isDragging = false;
+        state.lastDragEnd = performance.now();
+      });
+
+      window.addEventListener("resize", () => {
+        resize();
+        initBokeh();
+      });
+
+      /* =====================================================================
+         8. Главный 60 FPS цикл (15.0 секунд)
+      ===================================================================== */
+      function animate(now) {
+        const dt = Math.min(0.05, Math.max(0.001, (now - state.lastFrame) / 1000));
+        state.lastFrame = now;
+        const sec = now * 0.001;
+
+        state.cycleTime = (state.cycleTime + dt) % 15.0;
+        const t = state.cycleTime;
+
+        // Инерция и мягкий возврат наклона
+        if (!state.isDragging) {
+          state.userYaw += state.velYaw;
+          state.userPitch = clamp(state.userPitch + state.velPitch, -0.45, 0.45);
+          state.velYaw *= 0.92;
+          state.velPitch *= 0.92;
+          if (now - state.lastDragEnd > 1600) {
+            state.userPitch = lerp(state.userPitch, 0, dt * 1.2);
+            state.userYaw = lerp(state.userYaw, 0, dt * 0.25);
+          }
+        }
+
+        // Печатающийся заголовок "для тебя:" (t = 0.0 .. 1.0s)
+        const charCount = t < 1.0 ? Math.floor((t / 1.0) * TITLE_TEXT.length) + 1 : TITLE_TEXT.length;
+        const shown = TITLE_TEXT.slice(0, clamp(charCount, 1, TITLE_TEXT.length));
+        if (elTitle.textContent !== shown) elTitle.textContent = shown;
+
+        syncCodeCard(t);
+
+        const topReserve = Math.max(vh * 0.11, 56);
+        const botReserve = codeVisible ? 210 : 30;
+        const centerX = vw * 0.5;
+        const centerY = topReserve + (vh - topReserve - botReserve) * 0.5;
+        const originX = centerX - roseSize * 0.5;
+        const originY = centerY - roseSize * 0.5;
+
+        // 1) Глубокий бордово-чёрный радиальный фон (#2c0816 -> #090205)
+        ctx.fillStyle = "#090205";
+        ctx.fillRect(0, 0, vw, vh);
+
+        const bgGrad = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, Math.max(vw, vh) * 0.58);
+        bgGrad.addColorStop(0.0, "#2c0816");
+        bgGrad.addColorStop(0.45, "#19040d");
+        bgGrad.addColorStop(1.0, "#090205");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, vw, vh);
+
+        // 2) 7 мягких фоновых боке-овалов
+        for (let i = 0; i < bokeh.length; i++) {
+          const b = bokeh[i];
+          b.x += (b.vx + Math.sin(sec * 0.4 + b.phase) * 5) * dt;
+          b.y += b.vy * dt;
+          b.rot += b.vRot * dt;
+          if (b.y < -b.rx * 2) { b.y = vh + b.rx * 2; b.x = Math.random() * vw; }
+          if (b.x < -b.rx * 2) b.x = vw + b.rx * 2;
+          if (b.x > vw + b.rx * 2) b.x = -b.rx * 2;
+
+          ctx.save();
+          ctx.translate(b.x, b.y);
+          ctx.rotate(b.rot);
+          ctx.scale(1, b.ry / b.rx);
+          const g = ctx.createRadialGradient(0, 0, 0, 0, 0, b.rx);
+          g.addColorStop(0, `rgba(252, 132, 166, ${b.alpha})`);
+          g.addColorStop(0.55, `rgba(225, 52, 92, ${b.alpha * 0.35})`);
+          g.addColorStop(1, "rgba(225, 52, 92, 0)");
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(0, 0, b.rx, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 3) Фаза расцвета и вращения (0..10.6с) vs Dissolve (10.6..15.0с)
+        if (t < 10.6) {
+          if (state.inDissolve) {
+            state.inDissolve = false;
+            particles.length = 0;
+          }
+
+          const bloom = clamp((t - 0.5) / 4.2, 0.02, 1.0);
+          const fadeIn = smoothstep(0.05, 0.75, t);
+          const yaw = t * 0.45 + state.userYaw;
+          // ~22° от вида сверху (0.38 рад) — смотрим прямо в пышную розетку
+          const pitch = 0.38 + Math.sin(t * 0.5) * 0.03 + state.userPitch;
+
+          renderRoseToZBuffer(bloom, yaw, pitch);
+          drawZBufferToOffscreen();
+          compositeWithBloom(originX, originY, roseSize, fadeIn);
+        } else {
+          if (!state.inDissolve) {
+            state.inDissolve = true;
+            snapshotDissolveParticles(originX, originY, roseSize);
+          }
+
+          ctx.save();
+          ctx.font = `600 5.5px ${MONO_FONT}`;
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+
+          glowCtx.clearRect(0, 0, glowCanvas.width, glowCanvas.height);
+          const gScaleX = glowCanvas.width / vw;
+          const gScaleY = glowCanvas.height / vh;
+
+          for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.age += dt;
+            if (p.age > p.delay) {
+              p.vx += 60 * dt;
+              p.x += p.vx * dt;
+              p.y += (p.vy + Math.sin(t * 3 + p.phase) * 18) * dt;
+              p.alpha -= p.decay * dt;
+            }
+
+            if (p.alpha <= 0.01 || p.x > vw + 40) {
+              particles.splice(i, 1);
+              continue;
+            }
+
+            const a = clamp(p.alpha, 0, 1);
+            ctx.globalAlpha = a;
+            ctx.fillStyle = p.color;
+            if (p.size > 1.45) {
+              ctx.fillText(p.ch, p.x, p.y);
+            } else {
+              ctx.beginPath();
+              ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            if ((i & 1) === 0) {
+              glowCtx.globalAlpha = a * 0.72;
+              glowCtx.fillStyle = p.color;
+              glowCtx.fillRect(p.x * gScaleX, p.y * gScaleY, 1.8, 1.8);
+            }
+          }
+          ctx.restore();
+
+          if (particles.length > 0) {
+            ctx.save();
+            ctx.globalCompositeOperation = "lighter";
+            ctx.globalAlpha = 0.48;
+            ctx.drawImage(glowCanvas, 0, 0, vw, vh);
+            ctx.restore();
+          }
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      /* =====================================================================
+         9. Запуск
+      ===================================================================== */
+      resize();
+      initBokeh();
+      requestAnimationFrame(animate);
+    })();
+  </script>
+
+</body></html>
