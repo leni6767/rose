@@ -1,0 +1,527 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>bloom.py — для тебя:</title>
+  <style>
+    :root {
+      --bg-edge: #090205;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--bg-edge);
+      color: #d6c8ce;
+      font-family: var(--sans);
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    #canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      display: block;
+      z-index: 1;
+      cursor: grab;
+    }
+
+    #canvas:active {
+      cursor: grabbing;
+    }
+
+    /* 2. Минималистичный заголовок сверху по центру (~6% от верха) */
+    #title-wrap {
+      position: fixed;
+      top: max(6vh, calc(env(safe-area-inset-top) + 16px));
+      left: 0;
+      right: 0;
+      z-index: 10;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    #typed-title {
+      display: inline-block;
+      font-family: var(--sans);
+      font-size: 18px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: #d6c8ce;
+      text-shadow: 0 0 18px rgba(245, 118, 154, 0.25);
+      min-height: 1.25em;
+    }
+
+    /* 4. Компактное стеклянное окно macOS "bloom.py — main()" внизу */
+    #code-card {
+      position: fixed;
+      left: 50%;
+      bottom: max(14px, calc(env(safe-area-inset-bottom) + 10px));
+      transform: translateX(-50%);
+      z-index: 12;
+      width: min(calc(100vw - 28px), 440px);
+      height: 192px;
+      background: rgba(16, 8, 14, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    #code-card.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateX(-50%) translateY(18px) scale(0.96);
+    }
+
+    .code-bar {
+      height: 32px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .traffic-lights {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 48px;
+    }
+
+    .tl {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .tl.red { background: #ff5f56; }
+    .tl.yel { background: #ffbd2e; }
+    .tl.grn { background: #27c93f; }
+
+    .code-title {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: rgba(214, 200, 206, 0.6);
+      letter-spacing: 0.01em;
+    }
+
+    .code-close {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: rgba(214, 200, 206, 0.45);
+      font-size: 17px;
+      line-height: 1;
+      width: 48px;
+      text-align: right;
+      cursor: pointer;
+      padding: 2px 0;
+      transition: color 0.18s ease;
+    }
+
+    .code-close:hover {
+      color: rgba(255, 235, 244, 0.92);
+    }
+
+    #code-viewport {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      padding: 8px 0;
+    }
+
+    #code-lines {
+      font-family: var(--mono);
+      font-size: 11px;
+      line-height: 20px;
+      will-change: transform;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .c-line {
+      display: flex;
+      align-items: baseline;
+      height: 20px;
+      padding: 0 12px 0 8px;
+      white-space: pre;
+      border-left: 2px solid transparent;
+      transition: background 0.22s ease, border-color 0.22s ease;
+    }
+
+    .c-line.active {
+      background: rgba(255, 107, 139, 0.11);
+      border-left-color: #ff6b8b;
+    }
+
+    .c-num {
+      width: 22px;
+      flex-shrink: 0;
+      text-align: right;
+      margin-right: 11px;
+      color: rgba(180, 165, 175, 0.32);
+      font-size: 10px;
+      transition: color 0.22s ease;
+    }
+
+    .c-line.active .c-num {
+      color: rgba(255, 160, 185, 0.88);
+    }
+
+    .c-txt { color: #e2d6dc; }
+    .kw  { color: #ff6b8b; }
+    .fn  { color: #c792ea; }
+    .num { color: #f78c6c; }
+    .str { color: #c3e88d; }
+
+    /* Крошечный чип для возврата окна кода */
+    #restore-code {
+      position: fixed;
+      left: 50%;
+      bottom: max(14px, calc(env(safe-area-inset-bottom) + 10px));
+      transform: translateX(-50%);
+      z-index: 12;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(16, 8, 14, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: rgba(214, 200, 206, 0.72);
+      font-family: var(--mono);
+      font-size: 11px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    #restore-code.visible {
+      opacity: 0.78;
+      pointer-events: auto;
+    }
+
+    #restore-code.visible:hover {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div id="title-wrap">
+    <span id="typed-title"></span>
+  </div>
+
+  <div id="code-card">
+    <div class="code-bar">
+      <div class="traffic-lights">
+        <span class="tl red"></span>
+        <span class="tl yel"></span>
+        <span class="tl grn"></span>
+      </div>
+      <div class="code-title">bloom.py — main()</div>
+      <button class="code-close" id="btn-close-code" aria-label="Скрыть код">×</button>
+    </div>
+    <div id="code-viewport">
+      <div id="code-lines"></div>
+    </div>
+  </div>
+
+  <button id="restore-code">bloom.py</button>
+
+  <script>
+    (() => {
+      "use strict";
+
+      /* =====================================================================
+         1. Холсты и вспомогательные функции (ZERO ctx.filter — 100% iOS safe)
+      ===================================================================== */
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+
+      const roseCanvas = document.createElement("canvas");
+      const roseCtx = roseCanvas.getContext("2d");
+      const glowCanvas = document.createElement("canvas");
+      const glowCtx = glowCanvas.getContext("2d");
+
+      const elTitle = document.getElementById("typed-title");
+      const elCodeCard = document.getElementById("code-card");
+      const elCodeLines = document.getElementById("code-lines");
+      const elRestore = document.getElementById("restore-code");
+
+      const TITLE_TEXT = "для тебя:";
+      const WORD = "длятебя·";
+      const MONO_FONT = getComputedStyle(document.documentElement).getPropertyValue("--mono") || "monospace";
+
+      const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeOutCubic = (t) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+      const smoothstep = (e0, e1, x) => {
+        const t = clamp((x - e0) / (e1 - e0), 0, 1);
+        return t * t * (3 - 2 * t);
+      };
+
+      let vw = 360;
+      let vh = 640;
+      let dpr = 1;
+      let roseSize = 320;
+      let codeVisible = true;
+
+      /* =====================================================================
+         2. Точная 48-строчная программа bloom.py из видео
+      ===================================================================== */
+      const CODE_LINES = [
+        `<span class="kw">import</span> math`,
+        `<span class="kw">from</span> engine <span class="kw">import</span> Screen, dot, rotate, along, mix, ease`,
+        `WORD = <span class="str">"для тебя"</span>`,
+        `LAYERS = [(<span class="num">5</span>, <span class="num">0.24</span>), (<span class="num">6</span>, <span class="num">0.36</span>), (<span class="num">7</span>, <span class="num">0.49</span>), (<span class="num">8</span>, <span class="num">0.63</span>),`,
+        `          (<span class="num">9</span>, <span class="num">0.77</span>), (<span class="num">10</span>, <span class="num">0.90</span>), (<span class="num">11</span>, <span class="num">1.00</span>)]`,
+        `<span class="kw">def</span> <span class="fn">petal</span>(layer, i, u, v, bloom):`,
+        `    k, length = LAYERS[layer]`,
+        `    phi = <span class="num">2</span> * math.pi * i / k + layer * <span class="num">0.67</span>`,
+        `    tilt = <span class="fn">mix</span>(<span class="num">0.06</span>, <span class="num">0.36</span> + layer * <span class="num">0.21</span>, <span class="fn">ease</span>(bloom))`,
+        `    a = tilt + <span class="fn">curl</span>(layer, bloom) * u * u`,
+        `    width = length * math.<span class="fn">sin</span>(math.pi * u) ** <span class="num">0.75</span>`,
+        `    <span class="kw">return</span> <span class="fn">rotate</span>(phi, <span class="fn">along</span>(u * length, a), v * width)`,
+        ``,
+        `<span class="kw">def</span> <span class="fn">shade</span>(normal, light=(<span class="num">-0.45</span>, <span class="num">-0.70</span>, <span class="num">0.55</span>)):`,
+        `    diffuse = <span class="fn">max</span>(<span class="num">0.0</span>, <span class="fn">dot</span>(normal, light))`,
+        `    rim = (<span class="num">1</span> - <span class="fn">abs</span>(normal.y)) ** <span class="num">2</span> * <span class="num">0.35</span>`,
+        `    <span class="kw">return</span> <span class="num">0.10</span> + <span class="num">0.78</span> * diffuse + rim`,
+        ``,
+        `<span class="kw">def</span> <span class="fn">render</span>(screen, t):`,
+        `    bloom = <span class="fn">ease</span>((t - <span class="num">0.7</span>) / <span class="num">4.3</span>)`,
+        `    zbuf = [[math.inf] * screen.cols <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(screen.rows)]`,
+        `    <span class="kw">for</span> layer, (k, _) <span class="kw">in</span> <span class="fn">enumerate</span>(LAYERS):`,
+        `        <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(k):`,
+        `            <span class="kw">for</span> u, v <span class="kw">in</span> <span class="fn">grid</span>(<span class="num">16</span>, <span class="num">13</span>):`,
+        `                p, n = <span class="fn">petal</span>(layer, i, u, v, bloom)`,
+        `                x, y, depth = <span class="fn">project</span>(p, yaw=t * <span class="num">0.45</span>)`,
+        `                <span class="kw">if</span> depth < zbuf[y][x]:`,
+        `                    zbuf[y][x] = depth`,
+        `                    ch = WORD[(x + y * <span class="num">3</span>) % <span class="fn">len</span>(WORD)]`,
+        `                    screen.<span class="fn">put</span>(x, y, ch, <span class="fn">pink</span>(<span class="fn">shade</span>(n)), u)`,
+        `    screen.<span class="fn">glow</span>(radius=<span class="num">5</span>, strength=<span class="num">0.55</span>)`,
+        ``,
+        `<span class="kw">def</span> <span class="fn">dissolve</span>(screen, t):`,
+        `    <span class="kw">for</span> p <span class="kw">in</span> screen.<span class="fn">particles</span>():`,
+        `        p.vx += <span class="num">60</span> * dt`,
+        `        p.x += p.vx * dt`,
+        `        p.y += math.<span class="fn">sin</span>(t * <span class="num">3</span> + p.phase) * <span class="num">18</span> * dt`,
+        `        p.<span class="fn">fade</span>(<span class="num">1.7</span>)`,
+        ``,
+        `<span class="kw">def</span> <span class="fn">main</span>():`,
+        `    screen = <span class="fn">Screen</span>(title=<span class="str">"для тебя:"</span>)`,
+        `    <span class="kw">while</span> screen.open:`,
+        `        t = screen.time % <span class="num">15</span>`,
+        `        <span class="fn">render</span>(screen, t) <span class="kw">if</span> t < <span class="num">10.6</span> <span class="kw">else</span> <span class="fn">dissolve</span>(screen, t)`,
+        `        screen.<span class="fn">flip</span>(fps=<span class="num">60</span>)`,
+        ``,
+        `<span class="kw">if</span> __name__ == <span class="str">"__main__"</span>:`,
+        `    <span class="fn">main</span>()`,
+      ];
+
+      const codeLineEls = [];
+      CODE_LINES.forEach((html, idx) => {
+        const div = document.createElement("div");
+        div.className = "c-line";
+        div.innerHTML = `<span class="c-num">${idx + 1}</span><span class="c-txt">${html}</span>`;
+        elCodeLines.appendChild(div);
+        codeLineEls.push(div);
+      });
+
+      let lastActiveLine = -1;
+      function syncCodeCard(t) {
+        if (!codeVisible) return;
+        let lineIdx = 43;
+        if (t < 0.7) {
+          lineIdx = 41;
+        } else if (t < 4.4) {
+          lineIdx = Math.floor(lerp(5, 11, (t - 0.7) / 3.7));
+        } else if (t < 6.4) {
+          lineIdx = Math.floor(lerp(13, 18, (t - 4.4) / 2.0));
+        } else if (t < 10.6) {
+          lineIdx = Math.floor(lerp(19, 30, (t - 6.4) / 4.2));
+        } else if (t < 13.8) {
+          lineIdx = 32 + (Math.floor((t - 10.6) * 2.2) % 6);
+        } else {
+          lineIdx = 44;
+        }
+
+        if (lineIdx !== lastActiveLine) {
+          if (lastActiveLine >= 0 && codeLineEls[lastActiveLine]) {
+            codeLineEls[lastActiveLine].classList.remove("active");
+          }
+          if (codeLineEls[lineIdx]) {
+            codeLineEls[lineIdx].classList.add("active");
+          }
+          lastActiveLine = lineIdx;
+
+          const lineH = 20;
+          const visibleH = 144;
+          const maxScroll = Math.max(0, CODE_LINES.length * lineH - visibleH);
+          const scrollY = clamp(lineIdx * lineH - 60, 0, maxScroll);
+          elCodeLines.style.transform = `translateY(-${scrollY}px)`;
+        }
+      }
+
+      /* =====================================================================
+         3. Бархатная цветовая палитра (LUT 256)
+      ===================================================================== */
+      const COLOR_STOPS = [
+        { s: 0.00, r: 32,  g: 4,   b: 14  },
+        { s: 0.22, r: 95,  g: 10,  b: 32  },
+        { s: 0.45, r: 168, g: 22,  b: 56  },
+        { s: 0.68, r: 225, g: 52,  b: 92  },
+        { s: 0.86, r: 252, g: 132, b: 166 },
+        { s: 1.05, r: 255, g: 225, b: 236 },
+      ];
+
+      const lutR = new Uint8Array(256);
+      const lutG = new Uint8Array(256);
+      const lutB = new Uint8Array(256);
+      const lutStr = new Array(256);
+      const lutBgStr = new Array(256);
+
+      (function buildPaletteLUT() {
+        for (let i = 0; i < 256; i++) {
+          const s = (i / 255) * 1.15;
+          let idx = 0;
+          while (idx < COLOR_STOPS.length - 2 && s > COLOR_STOPS[idx + 1].s) idx++;
+          const c0 = COLOR_STOPS[idx];
+          const c1 = COLOR_STOPS[idx + 1];
+          const f = clamp((s - c0.s) / (c1.s - c0.s), 0, 1);
+          const r = Math.round(lerp(c0.r, c1.r, f));
+          const g = Math.round(lerp(c0.g, c1.g, f));
+          const b = Math.round(lerp(c0.b, c1.b, f));
+          lutR[i] = r;
+          lutG[i] = g;
+          lutB[i] = b;
+          lutStr[i] = `rgb(${r},${g},${b})`;
+          lutBgStr[i] = `rgba(${Math.round(r * 0.46)},${Math.round(g * 0.36)},${Math.round(b * 0.42)},0.78)`;
+        }
+      })();
+
+      /* =====================================================================
+         4. 7-слойная 3D-геометрия розы + золотистые тычинки
+      ===================================================================== */
+      const LAYERS = [
+        { k: 5,  len: 0.24, wScale: 0.62, baseR: 0.04, baseZ: 0.22, delay: 0.00 },
+        { k: 6,  len: 0.36, wScale: 0.66, baseR: 0.06, baseZ: 0.17, delay: 0.04 },
+        { k: 7,  len: 0.49, wScale: 0.70, baseR: 0.08, baseZ: 0.11, delay: 0.08 },
+        { k: 8,  len: 0.63, wScale: 0.72, baseR: 0.10, baseZ: 0.05, delay: 0.12 },
+        { k: 9,  len: 0.77, wScale: 0.72, baseR: 0.12, baseZ: -0.01, delay: 0.16 },
+        { k: 10, len: 0.90, wScale: 0.70, baseR: 0.14, baseZ: -0.07, delay: 0.20 },
+        { k: 11, len: 1.00, wScale: 0.68, baseR: 0.16, baseZ: -0.13, delay: 0.24 },
+      ];
+
+      // 28 золотисто-янтарных тычинок в сердцевине
+      const STAMENS = [];
+      const GOLDEN_ANGLE = 2.399963229728653;
+      const STAMEN_COLORS = [
+        [255, 217, 102], // #ffd966
+        [255, 174, 51],  // #ffae33
+        [255, 240, 168], // #fff0a8
+      ];
+      for (let i = 0; i < 28; i++) {
+        const f = i / 28;
+        const r = 0.02 + Math.sqrt(f) * 0.088;
+        const a = i * GOLDEN_ANGLE;
+        STAMENS.push({
+          x: Math.cos(a) * r,
+          y: Math.sin(a) * r,
+          z: 0.25 + (1 - f) * 0.05,
+          col: STAMEN_COLORS[i % 3],
+        });
+      }
+
+      function evalPetalPoint(layer, i, u, v, localBloom, out) {
+        const L = LAYERS[layer];
+        const organic = Math.sin(layer * 4.1 + i * 2.7) * 0.065;
+        const phi = (2 * Math.PI * i) / L.k + layer * 0.67 + organic;
+
+        const len = L.len * (0.36 + 0.64 * localBloom);
+        const tilt = lerp(0.08, 0.28 + layer * 0.185, localBloom);
+        const curlAmt = (0.28 + layer * 0.085) * localBloom * u * u;
+        const a = tilt + curlAmt;
+
+        // Широкий округлый профиль лепестка розы
+        const uCurve = Math.pow(u, 0.82);
+        const width = len * L.wScale * Math.pow(Math.sin(Math.PI * uCurve), 0.72);
+
+        // Поперечное C-чашевание вокруг оси бутона
+        const radialBase = L.baseR + len * Math.sin(a) * Math.pow(u, 0.86);
+        const zBase = L.baseZ + len * Math.cos(a) * Math.pow(u, 0.90);
+
+        const cupDepth = (1 - v * v) * 0.13 * len * Math.sin(Math.PI * u);
+        const tipPoint = 0.045 * Math.cos(v * Math.PI * 0.5) * u * u * u;
+        const radial = radialBase - cupDepth * 0.55 + tipPoint;
+        const z = zBase + cupDepth * 0.45 - curlAmt * 0.18 * (1 - v * v);
+
+        // Обёртывание по дуге вокруг phi
+        const wrapAngle = phi + (v * width) / Math.max(0.16, radial + 0.14);
+
+        out[0] = Math.cos(wrapAngle) * radial;
+        out[1] = Math.sin(wrapAngle) * radial;
+        out[2] = z;
+      }
+
+      /* =====================================================================
+         5. Треугольная растеризация в Z-буфер (100% без дыр и пробелов!)
+      ===================================================================== */
+      const GRID = 96;
+      const GRID_LEN = GRID * GRID;
+      const zbuf = new Float32Array(GRID_LEN);
+      const bufLum = new Uint8Array(GRID_LEN);
+      const bufOcc = new Uint8Array(GRID_LEN); // 0 = пусто, 1 = лепесток, 2 = тычинка
+      const bufR = new Uint8Array(GRID_LEN);
+      const bufG = new Uint8Array(GRID_LEN);
+      const bufB = new Uint8Array(GRID_LEN);
+
+      // Буфер вершин сетки одного лепестка: (U_STEPS + 1) * (V_STEPS + 1)
+      const U_STEPS = 12;
+      const V_STEPS = 8;
+      const V_COUNT = (U_STEPS + 1) * (V_STEPS + 1);
+      const vxArr = new Float32Array(V_COUNT);
+      const vyArr = new Float32Array(V_COUNT);
+      const vzArr = new Float32Array(V_COUNT);
+      const vsArr = new Float32Array(V_COUNT);
+
+      const p0 = new Float32Array(3);
+      const pu = new Float32Array(3);
+      const pv = new Float32Array(3);
+
+      // Направленный свет L = normalize(-0.45, -0.70, 0.55)
+      const Llen = Math.hypot(-0.45, -0.70, 0.55);
+      const NLx = -0.45 / Llen;
+      const NLy = -0.70 / Llen;
+      const NLz = 0.55 / Llen;
+
+      function rasterizeTriangle(x0, y0, z0, s0, x1, y1, z1, s1, x2, y2, z2, s2) 
